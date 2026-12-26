@@ -1,0 +1,8 @@
+{
+  "format": "mactheater.module", "formatVersion": 1,
+  "id": "example.bigfont", "name": "示例：大字阅读", "version": "1.0.0",
+  "kind": "web-extension", "minHostVersion": "1.0.0",
+  "capabilities": ["siteStyles"],
+  "sitePatterns": [{"hosts": ["example.org"], "pathPrefix": "/"}],
+  "entry": {"styles": ["styles/site.css"]}
+}

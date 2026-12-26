@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacTheater 1.5.1 安装与首次使用图解</title>
+<style>
+:root { --ink:#172033; --muted:#5d6b82; --teal:#0f766e; --line:#d8e2ea; --soft:#f4f8fa; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { max-width: 880px; margin: 0 auto; padding: 30px 28px 56px; color: var(--ink); font: 16px/1.78 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #fff; }
+h1 { font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 3px solid var(--teal); }
+h2 { font-size: 23px; line-height: 1.4; margin: 46px 0 14px; padding-left: 13px; border-left: 7px solid var(--teal); color: #113b3a; break-after: avoid; }
+h3 { font-size: 19px; margin: 28px 0 8px; color: #164e49; break-after: avoid; }
+p { margin: 10px 0; }
+blockquote { margin: 16px 0; padding: 10px 18px; border-left: 4px solid #7aa9a3; background: var(--soft); color: #263a4d; border-radius: 0 6px 6px 0; break-inside: avoid; }
+blockquote p { margin: 6px 0; }
+ul, ol { padding-left: 1.5em; margin: 8px 0 12px; }
+li { margin: 5px 0; }
+strong { color: #102b39; }
+a { color: #075e57; text-underline-offset: 2px; }
+code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: .9em; background: #f0f4f7; padding: 1px 5px; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: .94em; line-height: 1.6; break-inside: auto; }
+th, td { text-align: left; vertical-align: top; padding: 8px 11px; border-bottom: 1px solid var(--line); }
+th { background: #e9f3f2; font-weight: 600; }
+tr:nth-child(even) td { background: #fbfdfd; }
+.figure { margin: 20px 0 4px; text-align: center; break-inside: avoid; }
+img { max-width: 100%; height: auto; border: 1px solid #cdd8e1; border-radius: 10px; box-shadow: 0 2px 8px rgba(15,35,45,.10); }
+.figure img { display: block; margin: 0 auto; }
+.figcap { text-align: center; color: var(--muted); font-size: .88em; line-height: 1.6; margin: 0 0 26px; padding: 0 4px; break-before: avoid; }
+hr { border: none; border-top: 1px solid var(--line); margin: 34px 0; }
+.toc { border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px 8px; margin: 22px 0 30px; background: #fcfefe; }
+.toc ul { margin: 4px 0 8px; }
+.toc li { font-size: .9em; margin: 3px 0; }
+.toc-title { font-weight: 700; margin: 0 0 4px; font-size: .92em; letter-spacing: .04em; color: #0d5a54; }
+@media print {
+  @page { size: A4; margin: 15mm 14mm 16mm; }
+  html { background: #fff; }
+  body { max-width: none; padding: 0; font-size: 10.5pt; line-height: 1.65; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; margin-top: 24pt; }
+  h3 { font-size: 13pt; }
+  .toc { display: none; }
+  img { box-shadow: none; max-width: 100%; }
+  .figure { margin-top: 12pt; }
+  .figcap { margin-bottom: 16pt; font-size: 8.6pt; }
+  a { color: #075e57; }
+  table { font-size: 9pt; }
+  blockquote { font-size: 9.6pt; }
+  p { orphans: 2; widows: 2; }
+}
+</style>
+</head>
+<body>
+<h1 id="mactheater-151">MacTheater 1.5.1 安装与首次使用图解</h1>
+<div class="toc"><p class="toc-title">本页目录</p>
+<ul>
+<li><a href="#_1">全流程一眼看</a></li>
+<li><a href="#1-mactheater">第 1 步：把 MacTheater 拖进「应用程序」</a></li>
+<li><a href="#2-macos">第 2 步：第一次打开被 macOS 拦住时，去系统设置里允许</a></li>
+<li><a href="#3-mactheater">第 3 步：第一次启动先看到「MacTheater · 管理」</a></li>
+<li><a href="#4">第 4 步：点「测试设置环境」做一键测试</a></li>
+<li><a href="#5-ai">第 5 步：配置 AI 助手（可选）</a></li>
+<li><a href="#6-nas-nas">第 6 步：连接 NAS 并授权目录（不用 NAS 可跳过）</a><ul>
+<li><a href="#61-nas">6.1 连接 NAS</a></li>
+<li><a href="#62">6.2 给共享目录授权</a></li>
+</ul>
+</li>
+<li><a href="#7">第 7 步：授权本地文件（可选）</a></li>
+<li><a href="#8">第 8 步：收集媒体地图</a></li>
+<li><a href="#9">第 9 步：常驻后台与开机启动（可选）</a></li>
+<li><a href="#10">第 10 步：进入主界面</a></li>
+<li><a href="#_2">常见问题</a></li>
+</ul>
+</div>
+
+<blockquote>
+<p>给第一次安装 MacTheater 1.5.1 的普通用户：照着图片和加粗的按钮点就行。<br />
+适用：Apple 芯片（arm64）的 Mac，macOS 14 或更高版本。<br />
+图片中的时间、数字只是示例，你的 Mac 上会不同；涉及账号、主机名、共享名、本机路径等个人信息的地方已遮挡。</p>
+<p>📄 想用浏览器阅读，可以看排版版：<a href="59-1.5.1-新机安装与首次使用说明.html">HTML</a>。</p>
+</blockquote>
+<p><strong>开始前，先知道这两件事</strong></p>
+<ol>
+<li><strong>这个 1.5.1 采用 ad-hoc 签名</strong>：它没有使用 Apple Developer ID 签名，也没有经过 Apple 公证。所以从网上下载、或经 AirDrop／聊天工具收到的安装包，第一次打开会被 macOS 拦住。这不是安装包坏了，也不是你点错了。确认文件来自可信的人后，按 <strong>第 2 步</strong> 到系统设置里允许这一次即可；来源不明时请不要放行。</li>
+<li><strong>第一次启动先出现「MacTheater · 管理」</strong>，不是影院首页。按下面的顺序设置好，最后点「进入主界面」，就会看到「放映厅」。</li>
+</ol>
+<h2 id="_1">全流程一眼看</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>双击 <code>MacTheater-1.5.1-arm64.dmg</code>，把 MacTheater 拖进「应用程序」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>如果 macOS 拦住 ad-hoc 签名包：系统设置 → 隐私与安全性 → <strong>仍要打开</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>第一次打开会看到「MacTheater · 管理」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>点「测试设置环境」做<strong>一键测试</strong>，按提示补齐权限</td>
+</tr>
+<tr>
+<td>5</td>
+<td>「AI 助手」填服务地址、模型和 API Key，保存并测试（可选）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>「网络与 NAS」连接 NAS，给共享目录授权（可选）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>「本地文件授权」授权本机文件夹（可选）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>回到「概览」→「收集地图」，等加载完毕</td>
+</tr>
+<tr>
+<td>9</td>
+<td>按需开启「常驻后台与开机启动」</td>
+</tr>
+<tr>
+<td>10</td>
+<td>点左下角「进入主界面」→ 看到「放映厅」，完成</td>
+</tr>
+</tbody>
+</table>
+<p>你需要的文件：<code>MacTheater-1.5.1-arm64.dmg</code>（约 596 MB）。安装时不需要另外装别的东西。准备连接 NAS 的话，请先找好 NAS 的地址、账号和密码；要放本机影片的话，先记好文件夹位置。想用 AI 助手的话，再准备服务商给你的 API 地址、模型名称和 API Key。</p>
+<hr />
+<h2 id="1-mactheater">第 1 步：把 MacTheater 拖进「应用程序」</h2>
+<div class="figure"><p><img alt="图 1：把 MacTheater 1.5.1 拖到 Applications 文件夹" src="assets/59-1.5.1-新机安装与首次使用说明/fig-01-install.png" /></p></div>
+<p class="figcap"><em>图 1｜MacTheater 1.5.1 安装盘。把左边的 <code>MacTheater 1.5.1</code> 图标拖到右边的 <code>Applications</code> 文件夹上（红框和箭头）。</em></p>
+<ol>
+<li>在 Finder 或「下载」里<strong>双击 <code>MacTheater-1.5.1-arm64.dmg</code></strong>，等它打开。</li>
+<li>在打开的窗口里，<strong>按住 <code>MacTheater 1.5.1</code> 图标，拖到 <code>Applications</code> 文件夹上再松手</strong>。等复制完成。</li>
+<li>在 Finder 左侧的映象名旁边点 <strong>推出（⏏）</strong>，把这盘安装盘推出。</li>
+<li>打开「应用程序」文件夹，找到 <strong>MacTheater 1.5.1</strong>，准备第一次打开它。</li>
+</ol>
+<blockquote>
+<p>💡 如果打开的是 <code>MacTheater 1.5.0</code> 或名称不同的旧安装盘，请先推出它，换成上面这个 1.5.1 的 DMG。</p>
+</blockquote>
+<hr />
+<h2 id="2-macos">第 2 步：第一次打开被 macOS 拦住时，去系统设置里允许</h2>
+<blockquote>
+<p><strong>这一步只会在文件带“下载隔离”（从网上收到）时出现。</strong> 如果双击后 MacTheater 直接就打开了，请跳过本节，直接看第 3 步。</p>
+</blockquote>
+<p>因为安装包未经过 Developer ID 签名和公证，第一次双击时 macOS 通常会显示下面的「未打开」提示：</p>
+<div class="figure"><p><img alt="图 2：macOS 提示未打开 MacTheater 1.5.1" src="assets/59-1.5.1-新机安装与首次使用说明/fig-02-gatekeeper-blocked.png" /></p></div>
+<p class="figcap"><em>图 2｜ad-hoc 签名包第一次打开时的提示。点红框里的 <strong>「完成」</strong>，<strong>不要点「移到废纸篓」</strong>。</em></p>
+<ol>
+<li>在图 2 的提示里点 <strong>「完成」</strong>（不要点「移到废纸篓」）。</li>
+<li>打开 <strong>系统设置 → 隐私与安全性</strong>，向下滚到 <strong>「安全性」</strong> 一栏。</li>
+<li>找到「<strong>已阻止“MacTheater 1.5.1”以保护 Mac。</strong>」这一行，点右边的 <strong>「仍要打开」</strong>（图 3）。</li>
+</ol>
+<div class="figure"><p><img alt="图 3：在系统设置的隐私与安全性里点“仍要打开”" src="assets/59-1.5.1-新机安装与首次使用说明/fig-03-open-anyway.png" /></p></div>
+<p class="figcap"><em>图 3｜系统设置 → 隐私与安全性 → 滚动到「安全性」→ 点红框里的 <strong>「仍要打开」</strong>。</em></p>
+<ol start="4">
+<li>还会再弹出一个确认框（图 4）：点第二个 <strong>「仍要打开」</strong>。<strong>不要点蓝色的「移到废纸篓」</strong>——系统把危险的按钮放在了最显眼的位置，容易误点。</li>
+</ol>
+<div class="figure"><p><img alt="图 4：第二次确认框里选择“仍要打开”" src="assets/59-1.5.1-新机安装与首次使用说明/fig-04-gatekeeper-confirm.png" /></p></div>
+<p class="figcap"><em>图 4｜第二个确认框。点红框里的 <strong>「仍要打开」</strong>；蓝色按钮「移到废纸篓」不要点。</em></p>
+<ol start="5">
+<li>系统会要求验证这台 Mac 的管理员身份（图 5）。输入 <strong>Mac 的登录账号和登录密码</strong>，点 <strong>「好」</strong>。
+   - 这里要的是 <strong>Mac 的登录密码</strong>，不是 NAS 密码，也不是 Apple ID 密码。
+   - 按屏幕提示验证（有触控 ID 的 Mac 也可以用触控 ID）。</li>
+</ol>
+<div class="figure"><p><img alt="图 5：输入这台 Mac 的管理员账号和密码" src="assets/59-1.5.1-新机安装与首次使用说明/fig-05-gatekeeper-password.png" /></p></div>
+<p class="figcap"><em>图 5｜输入 Mac 的管理员账号和登录密码，再点 <strong>「好」</strong>。（图中账号名已遮挡。）</em></p>
+<ol start="6">
+<li>验证通过后，MacTheater 会启动。如果窗口没有马上出现，请稍等几秒，或再到「应用程序」里双击 <code>MacTheater 1.5.1</code>。</li>
+</ol>
+<blockquote>
+<p>💡 <strong>看不到「仍要打开」怎么办？</strong><br />
+先确认刚才的拦截提示已经点了「完成」；回到「应用程序」再双击一次 MacTheater，让它重新被拦截，然后立即打开「系统设置 → 隐私与安全性」看「安全性」一栏。还是看不到的话，关闭系统设置再打开，或重启 Mac 后重试。</p>
+<p>⚠️ <strong>安全提醒</strong>：只在确认文件来源可信时做这一步。不要为了打开一个不明来源的包去关闭整个系统的安全性设置。</p>
+<p>不同 macOS 版本的系统设置页面和按钮文字可能略有差异；认准「仍要打开 / Open Anyway」和「移到废纸篓」这两个按钮即可。</p>
+</blockquote>
+<hr />
+<h2 id="3-mactheater">第 3 步：第一次启动先看到「MacTheater · 管理」</h2>
+<p>1.5.1 第一次正常启动时，<strong>不会直接进放映厅</strong>，而是先打开「MacTheater · 管理」窗口（图 6）。这是正常的首次设置流程。</p>
+<div class="figure"><p><img alt="图 6：第一次启动先看到 MacTheater · 管理" src="assets/59-1.5.1-新机安装与首次使用说明/fig-06-first-management.png" /></p></div>
+<p class="figcap"><em>图 6｜首次启动的「MacTheater · 管理」。① 先点上方红框的 <strong>「测试设置环境」</strong>（一键测试）；② 全部设置完成后，再点左下角红框的 <strong>「进入主界面」</strong>。</em></p>
+<ul>
+<li>左侧是菜单，第一次主要用 <strong>「概览」「AI 助手」「网络与 NAS」「本地文件授权」</strong> 这几页。</li>
+<li>先点 <strong>「测试设置环境」</strong> 做一键测试（第 4 步），再按提示补齐设置。</li>
+<li>别急着点左下角「进入主界面」：把第 4–9 步做完，最后再点它。</li>
+<li>如果现在只想看看界面，也可以先点左下角「稍后配置」；之后建议回来把设置补上。</li>
+</ul>
+<hr />
+<h2 id="4">第 4 步：点「测试设置环境」做一键测试</h2>
+<p><strong>「测试设置环境」就是一键测试</strong>：点一下，它会逐项检查系统权限、网络、NAS、本地文件等，然后弹出结果，告诉你还缺什么。</p>
+<ol>
+<li>在「概览」里点 <strong>「测试设置环境」</strong>（图 6 上方红框）。按钮可能先显示「正在检测…」，等它弹窗。</li>
+<li>如果弹窗列出了没就绪的项目，按提示补齐，再回到「概览」点一次 <strong>「测试设置环境」</strong> 复核。</li>
+<li>直到清单显示都通过，再继续后面的步骤。</li>
+</ol>
+<p>点一键测试时，如果 macOS 弹出类似图 7 的说明框，<strong>点「打开系统设置」</strong>，系统会直接跳到对应的权限页：</p>
+<div class="figure"><p><img alt="图 7：macOS 的屏幕录制与设备控制权限说明框" src="assets/59-1.5.1-新机安装与首次使用说明/fig-07-permission-prompts.png" /></p></div>
+<p class="figcap"><em>图 7｜权限说明框的两种示例：上图是屏幕录制，下图是设备控制和数据访问。都点红框里的 <strong>「打开系统设置」</strong>。</em></p>
+<p>在系统设置的列表里找到 <strong>MacTheater 1.5.1</strong>（有的页面会显示为 <strong>MacTheater</strong>），把开关打开：</p>
+<div class="figure"><p><img alt="图 8：在“录屏与系统录音”中打开 MacTheater 的开关" src="assets/59-1.5.1-新机安装与首次使用说明/fig-08-permission-screen.png" /></p></div>
+<p class="figcap"><em>图 8｜<strong>系统设置 → 隐私与安全性 → 录屏与系统录音</strong>（旧版 macOS 叫“屏幕录制”）。找到 MacTheater 1.5.1，确认开关已打开（红框内为已打开状态）。</em></p>
+<div class="figure"><p><img alt="图 9：在“设备控制和数据访问”中打开 MacTheater 的开关" src="assets/59-1.5.1-新机安装与首次使用说明/fig-09-permission-device.png" /></p></div>
+<p class="figcap"><em>图 9｜<strong>系统设置 → 隐私与安全性 → 设备控制和数据访问</strong>（旧版 macOS 叫“辅助功能”）。找到 MacTheater，把开关打开。这个页面可能显示为 <strong>MacTheater</strong> 或 <strong>MacTheater 1.5.1</strong>。</em></p>
+<p><strong>一键测试可能让你打开的权限</strong></p>
+<table>
+<thead>
+<tr>
+<th>权限</th>
+<th>系统设置位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>屏幕录制</td>
+<td>隐私与安全性 → 录屏与系统录音（旧名：屏幕录制）</td>
+</tr>
+<tr>
+<td>设备控制和数据访问</td>
+<td>隐私与安全性 → 设备控制和数据访问（旧名：辅助功能）</td>
+</tr>
+<tr>
+<td>本地网络</td>
+<td>隐私与安全性 → 本地网络</td>
+</tr>
+<tr>
+<td>网络卷</td>
+<td>隐私与安全性 → 文件与文件夹 → 网络卷</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>按一键测试的提示来，不需要无理由打开所有权限。</strong> 一键测试说哪项没就绪，再去打开对应开关即可。</li>
+<li>列表里找不到 MacTheater：点列表左下角的 <strong>「+」</strong>，然后到「应用程序」里选 <code>MacTheater 1.5.1</code> 添加。</li>
+<li>第一次连 NAS 时，系统可能问「MacTheater 想要访问网络卷上的文件」，点 <strong>「允许」</strong>。</li>
+<li>改完权限后，回到 MacTheater 的「概览」，<strong>再点一次「测试设置环境」</strong> 复核。若系统提示「退出并重新打开」，按 <strong>⌘Q</strong> 完全退出，再从「应用程序」重新打开。</li>
+</ul>
+<hr />
+<h2 id="5-ai">第 5 步：配置 AI 助手（可选）</h2>
+<p>想用 AI 助手，就在进入主界面前把它配好；不用 AI 可以跳过这一整步。</p>
+<p>先准备好 AI 服务商给你的 <strong>API 地址、模型名称和 API Key</strong>。</p>
+<ol>
+<li>左侧点 <strong>「AI 助手」</strong>。</li>
+<li>在「模型服务」里选 <strong>协议</strong>：用兼容 OpenAI 的服务，保持 <strong>OpenAI Compatible</strong>；用 Gemini 或 Claude 就点对应选项。</li>
+<li>按你的服务商填好下面三项（图 10 红框）：
+   - 第一个输入框：<strong>服务地址</strong>（API 根地址或完整地址，以你的服务商说明为准）
+   - <strong>模型名称</strong>
+   - <strong>API Key</strong>：粘贴你的密钥；如果之前保存过，这里可以留空</li>
+<li>点 <strong>「保存至本机」</strong>（图 10 下方红框）；看到「已保存配置」就是成功了。</li>
+<li>往下找到 <strong>「本机助手 · 128k 上下文（可压缩）」</strong>（图 11）。<strong>先勾选</strong>「同意发送本次输入、已启用的提示词，以及……」这一项。</li>
+<li>可以先点 <strong>「测试连接（发送 OK 请求）」</strong> 检查服务能不能连上；然后在输入框里输入问题，点 <strong>「发送」</strong>。</li>
+<li>配置好后继续第 6 步；没有 API 服务就跳过这一步，不影响看片。</li>
+</ol>
+<div class="figure"><p><img alt="图 10：AI 助手模型服务配置" src="assets/59-1.5.1-新机安装与首次使用说明/fig-10-ai-config.png" /></p></div>
+<p class="figcap"><em>图 10｜左侧点「AI 助手」。在「模型服务」里选协议，填三个输入框（上红框），再点「保存至本机」（下红框）。图中的地址只是输入框的示例。</em></p>
+<div class="figure"><p><img alt="图 11：本机助手的同意项、输入框和发送按钮" src="assets/59-1.5.1-新机安装与首次使用说明/fig-11-ai-use.png" /></p></div>
+<p class="figcap"><em>图 11｜在「本机助手」下面勾选同意项（红框）；在输入框里输入问题后点「发送」。也可以先点「测试连接（发送 OK 请求）」。</em></p>
+<p><strong>提醒：</strong></p>
+<ul>
+<li><strong>API Key 相当于你的账号密码</strong>，不要截图或发给别人。</li>
+<li>发送问题会把输入和必要上下文发到你填写的 AI 服务；部分服务会按量收费，请确认你的套餐。</li>
+<li>「工具权限与参数预演」「系统提示词」「本地工作区」第一次保持默认就好，不用改。</li>
+<li>如果「发送」按钮是灰的：确认已经「保存至本机」、已经勾选同意项，并且输入框里有内容。</li>
+<li>连接失败时，检查服务地址、模型名称和 API Key 是否填对，以及这台 Mac 能不能上网。</li>
+</ul>
+<hr />
+<h2 id="6-nas-nas">第 6 步：连接 NAS 并授权目录（不用 NAS 可跳过）</h2>
+<h3 id="61-nas">6.1 连接 NAS</h3>
+<ol>
+<li>左侧点 <strong>「网络与 NAS」</strong>。</li>
+<li>点 <strong>「连接 NAS（发现 / 手动）」</strong>（图 12 红框）。</li>
+</ol>
+<div class="figure"><p><img alt="图 12：网络与 NAS 页面，点“连接 NAS”" src="assets/59-1.5.1-新机安装与首次使用说明/fig-12-network-page.png" /></p></div>
+<p class="figcap"><em>图 12｜左侧点 <strong>「网络与 NAS」</strong>，再点红框里的 <strong>「连接 NAS（发现 / 手动）」</strong>。</em></p>
+<ol start="3">
+<li>第一次读取 NAS 时，会先看到图 13 的说明。点 <strong>「继续并授权」</strong>；接着 macOS 如果弹出「MacTheater 想要访问网络卷上的文件」，请点 <strong>「允许」</strong>。</li>
+</ol>
+<div class="figure"><p><img alt="图 13：读取 NAS 前的网络卷权限说明" src="assets/59-1.5.1-新机安装与首次使用说明/fig-13-network-volume-warning.png" /></p></div>
+<p class="figcap"><em>图 13｜点红框里的 <strong>「继续并授权」</strong>。之后若系统询问是否允许访问“网络卷上的文件”，点 <strong>「允许」</strong>。</em></p>
+<ol start="4">
+<li>接下来会弹出 <strong>「NAS 登录」</strong> 窗口。<strong>这个窗口包含密码，系统禁止屏幕截图</strong>，所以下面把要填的项目直接列出来：</li>
+</ol>
+<ul>
+<li><strong>SMB 服务器</strong>：填 NAS 的 IP 地址或主机名；也可以点 <strong>「查找局域网设备」</strong>，从同一局域网发现的设备里选。</li>
+<li><strong>账号</strong>：填 NAS 的共享账号。</li>
+<li><strong>密码</strong>：填 NAS 密码。</li>
+<li><strong>已知共享名（可选）</strong>：平时可以留空；如果服务器不列出共享，才需要填一个共享名（不要填路径）。</li>
+<li><strong>记住密码（下次自动连接）</strong>：默认已勾选，建议保持勾选。</li>
+<li>点 <strong>「连接」</strong>。</li>
+</ul>
+<ol start="5">
+<li>连接成功后，页面上方会显示「<strong>已验证登录</strong>」；在 <strong>「已验证的共享」</strong> 下拉框里，选择你要用的共享。</li>
+</ol>
+<h3 id="62">6.2 给共享目录授权</h3>
+<p>授权有两种做法，选一种即可：</p>
+<ul>
+<li><strong>只授权某个目录</strong>：在路径框里输入共享内的路径（例如 <code>/影片</code>），再点 <strong>「授予此目录只读权限」</strong> 或 <strong>「授予此目录读写权限」</strong>。</li>
+<li>如果只是看片、听音乐，<strong>只读</strong>就够了；需要写入时才选 <strong>读写</strong>。</li>
+<li>输入 <code>/</code> 表示授权<strong>整个共享</strong>。</li>
+<li><strong>一次授权全部目录</strong>：直接点 <strong>「一键授权全部目录（只读）」</strong> 或 <strong>「一键授权全部目录（读写）」</strong>（图 14 红框）。</li>
+<li>这会授权<strong>全部共享</strong>的<strong>全部目录</strong>；请按自己的需要选择。新授权会保留以前的授权。注意：当前版本的 NAS 挂载和写入路由仍为只读，界面中的「读写」选项不代表已经支持 NAS 写入。</li>
+</ul>
+<div class="figure"><p><img alt="图 14：连接成功后，在“网络与 NAS”页面一键授权读写" src="assets/59-1.5.1-新机安装与首次使用说明/fig-14-nas-connected.png" /></p></div>
+<p class="figcap"><em>图 14｜连接成功后的样子（账号、主机名、共享名已打码）。红框里是 <strong>「一键授权全部目录（读写）」</strong>；如果只想看，可以用旁边的「一键授权全部目录（只读）」。</em></p>
+<ol start="6">
+<li>授权完成后，看 <strong>「已授权目录」</strong>：下拉框里能看到刚才授权的目录；下面的状态会写「共有 N 项目录授权」。如果还显示「这个共享还没有授权目录。」，说明还没有授权，需要再点一次。</li>
+</ol>
+<p><strong>如果连接不上</strong></p>
+<ul>
+<li>「<strong>账号或密码不正确</strong>」：回到「连接 NAS（发现 / 手动）」，重新输入账号密码。</li>
+<li>「<strong>系统或共享拒绝访问</strong>」：检查 NAS 上这个账号的共享权限；也检查 系统设置 → 隐私与安全性 → 文件与文件夹 → 网络卷 是否允许 MacTheater。</li>
+<li>登录成功后，下次通常会自动复用保存的密码和授权；想换账号时可在登录窗口里用「忘记此账号」。</li>
+</ul>
+<hr />
+<h2 id="7">第 7 步：授权本地文件（可选）</h2>
+<p>不用 Mac 上的本地影片/照片，可以跳过这一段。</p>
+<div class="figure"><p><img alt="图 15：本地文件授权页面" src="assets/59-1.5.1-新机安装与首次使用说明/fig-15-local-files.png" /></p></div>
+<p class="figcap"><em>图 15｜左侧点 <strong>「本地文件授权」</strong>。要授权整个用户目录，就点红框里的 <strong>「一键授权全部本地文件（读写）」</strong>；只想看片可点左边的「只读」。</em></p>
+<ol>
+<li>左侧点 <strong>「本地文件授权」</strong>。</li>
+<li>如果要授权整个用户目录：点 <strong>「一键授权全部本地文件（只读）」</strong> 或 <strong>「一键授权全部本地文件（读写）」</strong>（图 15 红框）。</li>
+<li>如果只想授权某个文件夹：在「授权指定文件夹」里直接输入绝对路径，或点 <strong>「浏览…」</strong> 选文件夹；再选择 <strong>只读 / 读写</strong>，点 <strong>「授权此文件夹」</strong>。</li>
+<li>页面出现「授权已保存。返回影院首页的『本地文件』卡片即可浏览。」即成功；下方的「当前授权」里也能看到已授权的路径，随时可以「撤销」或「撤销全部授权」。</li>
+<li>授权只是允许 MacTheater 浏览/播放/写入指定位置。如果系统又询问是否允许访问「桌面」「文稿」「下载」等文件夹，按提示点允许即可。</li>
+</ol>
+<hr />
+<h2 id="8">第 8 步：收集媒体地图</h2>
+<p>设置好 NAS 或本地文件后，回到左侧 <strong>「概览」</strong>：</p>
+<ol>
+<li>在「媒体地图」一栏点 <strong>「收集地图」</strong>。</li>
+<li>等进度条走到 100%，并出现 <strong>「加载完毕」</strong>。</li>
+<li>成功后，状态会显示「<strong>当前 N 条 · 占用 X / 2 GB</strong>」（图 16 红框）。图中的「13,617 条」只是示例，你的数字会因自己的文件而不同。</li>
+</ol>
+<div class="figure"><p><img alt="图 16：收集地图完成后显示的条目数量" src="assets/59-1.5.1-新机安装与首次使用说明/fig-16-map-ready.png" /></p></div>
+<p class="figcap"><em>图 16｜「收集地图」完成后的状态。红框里是示例的条数；你的数字会不同。</em></p>
+<ul>
+<li>第一次扫描较大的共享可能需要等一会儿，看到「加载完毕」再继续。</li>
+<li>如果地图没有出现、或者数字不对：先确认「已授权目录」里有内容，回到「概览」再点一次「收集地图」。</li>
+<li>只使用 NAS、或者只使用本地文件，都可以单独收集。</li>
+</ul>
+<hr />
+<h2 id="9">第 9 步：常驻后台与开机启动（可选）</h2>
+<p>在「概览」的 <strong>「常驻后台与开机启动」</strong> 卡片里点 <strong>「一键开启（推荐）」</strong>（它在图 6 中部的橙色卡片上）。</p>
+<ul>
+<li>开启后：关掉影院窗口，相关后台服务仍会继续运行；登录 Mac 后会自动回到影院。</li>
+<li>不需要时，在同一卡片点 <strong>「关闭常驻后台与开机启动」</strong>。</li>
+<li>只是临时用一下、或者带笔记本外出时，可以不开启，不影响进入主界面和看片。</li>
+</ul>
+<hr />
+<h2 id="10">第 10 步：进入主界面</h2>
+<ol>
+<li>点管理窗口左下角的 <strong>「进入主界面」</strong>（图 6 下方红框）。</li>
+<li>会弹出一个确认框（图 17）。再点蓝色的 <strong>「进入主界面」</strong>。</li>
+</ol>
+<div class="figure"><p><img alt="图 17：确认进入主界面" src="assets/59-1.5.1-新机安装与首次使用说明/fig-17-enter-cinema-confirm.png" /></p></div>
+<p class="figcap"><em>图 17｜确认框里再点红框的 <strong>「进入主界面」</strong>。</em></p>
+<ol start="3">
+<li>稍等几秒，就会出现 <strong>「放映厅」</strong>——到这里就全部完成了（图 18）。</li>
+</ol>
+<div class="figure"><p><img alt="图 18：MacTheater 放映厅第 1 页" src="assets/59-1.5.1-新机安装与首次使用说明/fig-18-home-page1.png" /></p></div>
+<p class="figcap"><em>图 18｜「放映厅」。现在可以点「NAS 媒体库」或「本地文件」开始看片。</em></p>
+<p><strong>最后检查一下：</strong></p>
+<ul>
+<li>[ ] 能看到「MacTheater · 管理」的「测试设置环境」一键测试结果；</li>
+<li>[ ] 在「概览」里能看到「加载完毕」；</li>
+<li>[ ] 已经进入「放映厅」，能点开自己的影片或照片。</li>
+</ul>
+<hr />
+<h2 id="_2">常见问题</h2>
+<p><strong>Q：为什么第一次打开不是放映厅，而是「MacTheater · 管理」？</strong><br />
+A：1.5.1 第一次正常启动就是先打开管理窗口。按本文设置完并点过「进入主界面」后，同一版本再打开会直接进放映厅。以后想回到管理窗口，可以从放映厅右上角的齿轮进入设置，在「关于影院」里找「重启并回到管理菜单」。</p>
+<p><strong>Q：一键测试提示「还有 N 项没就绪」，怎么办？</strong><br />
+A：按弹窗列出的项目逐项处理：要权限就去系统设置里打开对应开关；要授权就去「网络与 NAS」或「本地文件授权」里补上。完成后回「概览」<strong>再点一次「测试设置环境」</strong>。</p>
+<p><strong>Q：双击后提示「未打开」或「Apple 无法验证」，是不是安装坏了？</strong><br />
+A：不是。这个 1.5.1 采用 ad-hoc 签名，未经过 Developer ID 签名和 Apple 公证，macOS 因此会拦截来源为“下载”的文件。按 <strong>第 2 步</strong> 在「系统设置 → 隐私与安全性 → 安全性 → 仍要打开」里允许即可；如果看不到「仍要打开」，重新双击一次应用再看。来源不可信时不要放行，也不要关闭整个系统的安全设置。</p>
+<p><strong>Q：我按了「仍要打开」，怎么又弹一个框、还要密码？</strong><br />
+A：这是 macOS 的第二次确认，属于正常流程。第二个框里要继续点 <strong>「仍要打开」</strong>（不要点蓝色的「移到废纸篓」），然后输入 <strong>Mac 的登录管理员密码</strong> 并点「好」。输入的必须是这台 Mac 的密码，不是 NAS 密码。</p>
+<p><strong>Q：权限已经打开，功能还是说没有授权？</strong><br />
+A：回到管理窗口点「测试设置环境」复核；若系统提示退出重开，按 <strong>⌘Q</strong> 完全退出后再从「应用程序」打开。macOS 27 里，“屏幕录制”叫 <strong>录屏与系统录音</strong>，“辅助功能”叫 <strong>设备控制和数据访问</strong>，不要按旧名字找。</p>
+<p><strong>Q：系统设置里找不到 MacTheater？</strong><br />
+A：在对应权限列表的左下角点 <strong>「+」</strong>，到「应用程序」里选 <code>MacTheater 1.5.1</code> 添加，然后把开关打开。</p>
+<p><strong>Q：连接 NAS 报错怎么办？</strong><br />
+A：先确认 NAS 和你这台 Mac 在同一个局域网、地址和账号密码正确，并且该系统权限里的「本地网络」已允许。连接过程中如果出现权限询问，点「允许」。仍然失败时，记下屏幕上的错误文字，发给提供安装包的人。</p>
+<p><strong>Q：地图为空，或者数字比实际文件少？</strong><br />
+A：先确认「已授权目录」里有目录、或「本地文件授权」里有路径，然后回「概览」再点一次「收集地图」，等「加载完毕」。</p>
+<p><strong>Q：AI 助手发送不了 / 连接失败？</strong><br />
+A：先确认在「模型服务」里点过 <strong>「保存至本机」</strong>，并勾选了「本机助手」下面的同意项。再检查服务地址、模型名称和 API Key 是否和服务商给的一致；也可以先点「测试连接（发送 OK 请求）」。没有 API 服务的话，这一整步可以跳过，不影响看片。</p>
+<hr />
+<p><em>MacTheater 1.5.1 · 普通用户安装与首次使用图解</em></p>
+</body>
+</html>

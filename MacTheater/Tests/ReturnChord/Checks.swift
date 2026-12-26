@@ -1,0 +1,47 @@
+import Foundation
+
+@main struct Checks {
+    static func main() {
+        var c = ReturnChord()
+        precondition(c.sample(menu: true, rt: 0, at: 0).isEmpty)
+        precondition(c.sample(menu: true, rt: 0.76, at: 1).isEmpty)
+        precondition(c.sample(menu: true, rt: 0.56, at: 5.99).isEmpty)
+        precondition(c.sample(menu: true, rt: 0.6, at: 6) == [.home])
+        precondition(c.sample(menu: true, rt: 1, at: 20).isEmpty)
+        precondition(c.sample(menu: false, rt: 1, at: 21).isEmpty)
+        precondition(c.sample(menu: true, rt: 1, at: 27).isEmpty)
+        precondition(c.sample(menu: false, rt: 0, at: 28).isEmpty)
+        print("PASS hysteresis, five seconds from second key, one shot until both released")
+        for earlyMenu in [true, false] {
+            var hold = ReturnChord()
+            precondition(hold.sample(menu: true, rt: 1, at: 0).isEmpty)
+            precondition(hold.sample(menu: earlyMenu, rt: earlyMenu ? 0.55 : 1, at: 4.9).isEmpty)
+            precondition(hold.sample(menu: true, rt: 1, at: 10).isEmpty)
+            precondition(hold.sample(menu: false, rt: 0, at: 11).isEmpty)
+        }
+        print("PASS early release suppresses menu and seek")
+        var left = ReturnChord(), right = ReturnChord()
+        precondition(left.sample(menu: true, rt: 0, at: 0).isEmpty)
+        precondition(right.sample(menu: false, rt: 1, at: 0).isEmpty)
+        precondition(right.sample(menu: false, rt: 1, at: 0.15) == [.trigger])
+        precondition(right.sample(menu: false, rt: 1, at: 6).isEmpty)
+        precondition(left.sample(menu: false, rt: 0, at: 6) == [.menu])
+        print("PASS separate controllers, ordinary Menu and RT")
+        var reverse = ReturnChord()
+        precondition(reverse.sample(menu: false, rt: 1, at: 0).isEmpty)
+        precondition(reverse.sample(menu: true, rt: 1, at: 0.1).isEmpty)
+        precondition(reverse.sample(menu: true, rt: 1, at: 5.1) == [.home])
+        reverse = ReturnChord()
+        precondition(reverse.sample(menu: false, rt: 0.3, at: 1).isEmpty)
+        precondition(reverse.sample(menu: false, rt: 0, at: 1.05) == [.trigger])
+        print("PASS RT first and short trigger pulse")
+        var interrupted = ReturnChord()
+        _ = interrupted.sample(menu: true, rt: 1, at: 0)
+        interrupted.cancel()
+        precondition(interrupted.sample(menu: true, rt: 1, at: 10).isEmpty)
+        precondition(interrupted.sample(menu: false, rt: 0, at: 11).isEmpty)
+        precondition(interrupted.sample(menu: true, rt: 1, at: 12).isEmpty)
+        precondition(interrupted.sample(menu: true, rt: 1, at: 17) == [.home])
+        print("PASS interruption requires neutral before rearming")
+    }
+}

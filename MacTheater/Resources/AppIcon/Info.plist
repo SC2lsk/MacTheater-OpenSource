@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>MacTheater 1.5.1</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>MacTheater 模块</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.mactheater.module</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key>
+	<string>MacTheater</string>
+	<key>CFBundleIconFile</key>
+	<string>MacTheater.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.mactheater.cinema</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>MacTheater</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.5.1</string>
+	<key>CFBundleVersion</key>
+	<string>1.5.1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>MacTheater 读取你明确授权的桌面文件，用于本地浏览与播放。</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>MacTheater 读取你明确授权的文稿文件，用于本地浏览与播放。</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>MacTheater 将你在影院浏览器下载的文件保存在「下载/MacTheater」，并读取你授权的文件用于浏览或播放。</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>MacTheater 使用局域网连接你选择的 NAS、网站和已配对的手机遥控器。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MacTheater 使用麦克风录制你的语音指令；音频只在本机由内置语音模型转写后交给 AI。</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>MacTheater 通过你选择的 NAS 共享浏览和播放媒体，不会修改共享中的文件。</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>MacTheater 读取你明确授权的外置磁盘文件，用于本地浏览与播放。</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.zip-archive</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>MacTheater Web 模块</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.mactheater.module</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>mtmod</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

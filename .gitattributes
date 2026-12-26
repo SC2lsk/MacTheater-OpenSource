@@ -1,0 +1,8 @@
+*.app binary
+*.dmg binary
+*.icns binary
+*.png binary
+*.pdf binary
+*.bin binary
+*.mtmod binary
+*.zip binary

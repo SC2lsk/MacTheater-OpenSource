@@ -1,0 +1,23 @@
+# Build / local artifacts
+.build/
+.swiftpm/
+DerivedData/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large third-party model is downloaded on demand.
+MacTheater/Resources/Speech/ggml-large-v3-turbo-q5_0.bin
+
+# Release binaries are uploaded to GitHub Releases, not committed.
+build/*
+!build/README.md
+release/*
+
+# Local configuration
+.env
+.env.*
+*.local
+.ocr-*
+.cache/
+.tools/

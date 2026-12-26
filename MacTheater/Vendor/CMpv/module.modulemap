@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// 模块: M07 · 文件: module.modulemap · 责任: 导入 Homebrew libmpv
+module CMpv [system] {
+    header "shim.h"
+    link "mpv"
+    export *
+}
