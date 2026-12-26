@@ -1,0 +1,19 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 安装门禁：只读已经存在的文件；绝不运行 state CLI、构建、修复或补签基线。
+set -euo pipefail
+[[ $# -eq 2 ]] || { echo '用法：verify-s0 <已构建的绝对路径> <绝对 S0.json 路径>' >&2; exit 2; }
+bin=$1; s0=$2
+[[ $s0 == /* && -f "$s0" && ! -L "$s0" && -r "$s0" && -f "$s0.sha256" && ! -L "$s0.sha256" && -r "$s0.sha256" ]] || {
+  echo 'S0 或完整性记录缺失、不可读或是符号链接；拒绝操作，不会创建或修复。' >&2; exit 1; }
+[[ $bin == /* && -f "$bin" && -x "$bin" ]] || { echo '未找到可信的已构建 MacTheater 成品，拒绝操作。' >&2; exit 1; }
+# 防止旧产物对未知参数返回 0、仅打印帮助而误放行。
+"$bin" --role probe --verify-install-baseline "$s0" | /usr/bin/python3 -IB -c '
+import json,re,sys
+try:
+    report=json.load(sys.stdin)
+    if (not isinstance(report,dict) or report.get("ok") is not True or not report.get("id")
+        or any(not re.fullmatch("sha256:[0-9a-f]{64}",str(report.get(k,""))) for k in ("digest","fileSHA256"))): raise ValueError()
+except (ValueError,TypeError):
+    sys.exit("S0 只读验证器未给出肯定结果；拒绝操作。")
+print(json.dumps({"ok":True,"scope":"baselineOnly"}))'

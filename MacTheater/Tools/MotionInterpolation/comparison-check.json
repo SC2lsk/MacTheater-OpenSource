@@ -1,0 +1,52 @@
+{
+  "Reference-1080p24.mp4": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24000/1001",
+        "start_time": "0.041708",
+        "duration": "11.970292",
+        "nb_read_frames": "287"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "12.000000",
+        "nb_read_frames": "517"
+      }
+    ],
+    "actual_decoded_frames": 287,
+    "unique_downscaled_luma_frames": 287,
+    "identical_neighbor_pairs": 0
+  },
+  "Native-FRC-1080p60.mp4": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60/1",
+        "start_time": "0.000000",
+        "duration": "12.000000",
+        "nb_read_frames": "720"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "12.000000",
+        "nb_read_frames": "517"
+      }
+    ],
+    "actual_decoded_frames": 720,
+    "unique_downscaled_luma_frames": 720,
+    "identical_neighbor_pairs": 0
+  }
+}
