@@ -4,6 +4,8 @@ MacTheater 是一个运行在 macOS 上的原生家庭影院终端，面向 Appl
 
 当前发布版本：**1.5.1**（arm64，macOS 14+）。
 
+> 本项目是基于 Xbox 手柄设计和开发的，为保证最好的体验，建议使用 Xbox 手柄，并将长按西瓜键改为唤醒 MacTheater。
+
 ## 功能
 
 - 本地媒体与 NAS 媒体地图、本地优先播放、媒体摘要与断点重试。
@@ -63,7 +65,6 @@ release/                源码压缩包（不提交 Git）
 - [架构总览](docs/ARCHITECTURE.md)
 - [安全说明](docs/SECURITY.md)
 - [模块开发指南](docs/03-模块开发指南.md)
-- [GitHub 发布操作指导书](docs/GITHUB_RELEASE_GUIDE.md)
 - [贡献指南](CONTRIBUTING.md)
 - [1.5.1 变更说明](docs/release-notes/1.5.1.md)
 
